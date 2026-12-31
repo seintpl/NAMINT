@@ -1,4 +1,4 @@
-// setting the values of search fields baed on GET parameters
+// setting the values of search fields based on GET parameters
 const urlGetParams = new URLSearchParams(window.location.search);
 
 if (urlGetParams.has('f')) {
@@ -45,11 +45,25 @@ function downloadJSONfile(content, fileName) {
   }, 0);
 }
 
+// input cleaning functions
+function clean(value) {
+  return value.replace(/[<>"&`\\]/g, '');
+}
+
+function cleanlogin(value) {
+  return clean(value).replace(/'/g, '');
+}
+
+function esc(value) {
+  return value.replace(/'/g, '&#39;');
+}
+
 // combination functions
 function addname(value) {
+  value = esc(value);
   all += '<tr><td style="width: 25%;">' + value + '</td><td><a href=\'https://www.google.pl/search?q="' + value + '"\' target=_blank><i class="bi-google"></i> name</a></td><td><a href=\'https://www.google.com/search?q="' + value + '"&tbs=itp%3Aface&tbm=isch\' target=_blank><i class="bi-google"></i> <i class="bi bi-person-square"></i></a></td><td><a href=\'https://www.google.pl/search?q="' + value + '"+AND+(%E2%9C%86+OR+%E2%98%8E+OR+%E2%98%8F+OR+%F0%9F%93%B1+OR+%F0%9F%93%9E)\' target=_blank><i class="bi-google"></i> <i class="bi bi-telephone-fill"></i></a></td><td><a href=\'https://www.google.pl/search?q="' + value + '"+AND+(%F0%9F%93%A7+OR+%F0%9F%93%A8+OR+%F0%9F%93%A9+OR+✉)\' target=_blank><i class="bi-google"></i> <i class="bi bi-envelope"></i></a></td><td><a href=\'https://www.google.com/maps/search/"' + value + '"\' target=_blank alt="Search name on Google maps" title="Search name on Google maps"><i class="bi-google"></i><i class="bi bi-map"></i></a></td><td><a href=\'https://www.google.pl/search?q="' + value + '"+ext:pdf\' target=_blank alt="Search name in pdfs with Google" title="Search name in pdfs with Google"><i class="bi-google"></i><i class="bi bi-filetype-pdf"></i></a></td><td><a href=\'https://www.google.pl/search?q="' + value + '"+ext:docx\' target=_blank alt="Search name in docx files with Google" title="Search name in docx files with Google"><i class="bi-google"></i><i class="bi bi-filetype-docx"></i></a></td><td><a href=\'https://www.google.pl/search?q="' + value + '"+ext:xlsx\' target=_blank alt="Search name in xlsx files with Google" title="Search name in xlsx files with Google"><i class="bi-google"></i><i class="bi bi-filetype-xlsx"></i></a></td><td><a href=\'https://www.bing.com/search?q="' + value + '"\' target=_blank>Bing</a></td><td><a href=\'https://yandex.com/search/?text="' + value + '"\' target=_blank>Yandex</a></td><td><a href=\'https://yandex.com/images/search?text="' + value + '"&type=face\' target=_blank>Y <i class="bi bi-person-square"></i></a></td><td><a href=\'https://www.facebook.com/public/' + value + '\' target=_blank><i class="bi-facebook"></i></a></td><td><a href=\'https://x.com/search?q=' + value + '&src=typed_query&f=user\' target=_blank><i class="bi-twitter-x"></i></a></td><td><a href=\'https://www.tiktok.com/search/user?q="' + value + '"\' target=_blank><i class="bi-tiktok"></i></a></td><td><a href=\'https://www.flickr.com/search/people/?username="' + value + '"\' target=_blank alt="Search name on Flickr" title="Search name on Flickr"><i class="bi-camera2"></i></a></td><td><a href=\'https://vk.com/search?c%5Bname%5D=1&c%5Bper_page%5D=40&c%5Bq%5D=' + value + '&c%5Bsection%5D=people\' target=_blank>vk</td><td>';
   if (linum==0) {
-    all += '<a href=\'https://www.linkedin.com/pub/dir?firstName=' + f + '&lastName=' + l + '&src=typed_query&f=user\' target=_blank><i class="bi-linkedin"></i></a>';
+    all += '<a href=\'https://www.linkedin.com/pub/dir?firstName=' + esc(f) + '&lastName=' + esc(l) + '&src=typed_query&f=user\' target=_blank><i class="bi-linkedin"></i></a>';
     linum++;
   }
   all += '</td></tr>';
@@ -57,7 +71,7 @@ function addname(value) {
 
 function forname(value) {
   if (ornum==0) {ornum++;} else {orname += ' OR ';}
-  orname += '"' + value + '"';
+  orname += '"' + esc(value) + '"';
 }
 
 function emtools(value) {
@@ -78,7 +92,7 @@ function addlogin(value) {
   vh = value + '@' + dom3;
   vm = value + '@' + dom4;
   emall += '<tr><td style="width: 35%; vertical-align: middle;">' + value + '</td><td>' + emtools(vg) + '</td><td>' + emtools(vo) + '</td><td>' + emtools(vi) + '</td><td>' + emtools(vy) + '</td><td>' + emtools(vh) + '</td><td>' + emtools(vm) + '</td></tr>';
-  grall += '<tr><td style="width: 35%; vertical-align: middle;">' + value + '</td><td style="vertical-align:middle;"><a href=\'https://github.com/"' + value + '"\' target=_blank><img src="https://github.com/' + value + '.png" style="width:80px;" onerror="nogh(this.parentNode)" /></a></td><td><img src="https://s.gravatar.com/avatar/' + md5(vg) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vo) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vi) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vy) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vh) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vm) + '"></td></tr>';
+  grall += '<tr><td style="width: 35%; vertical-align: middle;">' + value + '</td><td style="vertical-align:middle;"><a href=\'https://github.com/' + value + '\' target=_blank><img src="https://github.com/' + value + '.png" style="width:80px;" onerror="nogh(this.parentNode)" /></a></td><td><img src="https://s.gravatar.com/avatar/' + md5(vg) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vo) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vi) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vy) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vh) + '"></td><td><img src="https://s.gravatar.com/avatar/' + md5(vm) + '"></td></tr>';
   unloginall += '<tr><td style="width: 35%; vertical-align: middle;">' + value + '</td><td><img src="https://unavatar.io/' + value + '" style="width: 200px;"></td></tr>';
   unemailall += '<tr><td style="width: 35%; vertical-align: middle;">' + value + '</td><td><img src="https://unavatar.io/' + vg + '" style="width: 100px;"></td><td><img src="https://unavatar.io/' + vo + '" style="width: 100px;"></td><td><img src="https://unavatar.io/' + vi + '" style="width: 100px;"></td><td><img src="https://unavatar.io/' + vy + '" style="width: 100px;"></td><td><img src="https://unavatar.io/' + vh + '" style="width: 100px;"></td><td><img src="https://unavatar.io/' + vm + '" style="width: 100px;"></td></tr>';
   permall += '<tr><td>' + vg + '</td></tr><tr><td>' + vo + '</td></tr><tr><td>' + vi + '</td></tr><tr><td>' + vy + '</td></tr><tr><td>' + vh + '</td></tr><tr><td>' + vm + '</td></tr><tr></tr>';
@@ -105,14 +119,14 @@ function openallvk(a) {
 }
 
 function mashup() {
-  f = document.getElementById("first").value;
-  m = document.getElementById("middle").value;
-  l = document.getElementById("last").value;
-  n = document.getElementById("num").value;
-  dom1 = encodeURI(document.getElementById("dom1").value);
-  dom2 = encodeURI(document.getElementById("dom2").value);
-  dom3 = encodeURI(document.getElementById("dom3").value);
-  dom4 = encodeURI(document.getElementById("dom4").value);
+  f = clean(document.getElementById("first").value);
+  m = clean(document.getElementById("middle").value);
+  l = clean(document.getElementById("last").value);
+  n = cleanlogin(document.getElementById("num").value);
+  dom1 = encodeURI(cleanlogin(document.getElementById("dom1").value));
+  dom2 = encodeURI(cleanlogin(document.getElementById("dom2").value));
+  dom3 = encodeURI(cleanlogin(document.getElementById("dom3").value));
+  dom4 = encodeURI(cleanlogin(document.getElementById("dom4").value));
   if (f==''||l=='') {document.getElementById("namint_result").innerHTML = '<div style="padding-top: 10px; font-weight:bold;">Enter at least first and last name above.</div>';}
   else {
     all = '<div>Jump to: <a class="btn btn-outline-success btn-sm" href="#login">login patterns</a> <a class="btn btn-outline-success btn-sm" href="#email">email search tools</a> <a class="btn btn-outline-success btn-sm" href="#gravatar">avatar search</a> <a class="btn btn-outline-success btn-sm" href="#unavatarlogin">unavatar login search</a> <a class="btn btn-outline-success btn-sm" href="#unavataremail">unavatar email search</a> <a class="btn btn-outline-success btn-sm" href="#permutator">email permutator</a></div>';
@@ -145,18 +159,22 @@ function mashup() {
       q.forEach(forname);
     }
     all += '<tr><td style="width: 25%; font-weight: bold;">ALL <span title="For FB / X / Tiktok / Flickr / vk links to work properly, allow this site to open new tabs / windows"><i class="bi-info-circle"></i></span></td><td><a href=\'https://www.google.pl/search?q=' + orname + '\' target=_blank><i class="bi-google"></i> names</a></td><td><a href=\'https://www.google.pl/search?q=' + orname + '"&tbs=itp%3Aface&tbm=isch\' target=_blank><i class="bi-google"></i> <i class="bi bi-person-square"></i></a></td><td><a href=\'https://www.google.pl/search?q=(' + orname + ')+AND+(%E2%9C%86+OR+%E2%98%8E+OR+%E2%98%8F+OR+%F0%9F%93%B1+OR+%F0%9F%93%9E)\' target=_blank><i class="bi-google"></i> <i class="bi bi-telephone-fill"></i></a></td><td><a href=\'https://www.google.pl/search?q=(' + orname + ')+AND+(%F0%9F%93%A7+OR+%F0%9F%93%A8+OR+%F0%9F%93%A9+OR+✉)\' target=_blank><i class="bi-google"></i> <i class="bi bi-envelope"></i></a></td><td><a href=\'https://www.google.pl/maps/search/' + orname + '\' target=_blank alt="Search names on Google maps" title="Search names on Google maps"><i class="bi-google"></i><i class="bi bi-map"></i></a></td><td><a href=\'https://www.google.pl/search?q="' + orname + '"+ext:pdf\' target=_blank alt="Search name in pdfs with Google" title="Search name in pdfs with Google"><i class="bi-google"></i><i class="bi bi-filetype-pdf"></i></a></td><td><a href=\'https://www.google.pl/search?q="' + orname + '"+ext:docx\' target=_blank alt="Search name in docx files with Google" title="Search name in docx files with Google"><i class="bi-google"></i><i class="bi bi-filetype-docx"></i></a></td><td><a href=\'https://www.google.pl/search?q="' + orname + '"+ext:xlsx\' target=_blank alt="Search name in xlsx files with Google" title="Search name in xlsx files with Google"><i class="bi-google"></i><i class="bi bi-filetype-xlsx"></i></a></td><td><a href=\'https://www.bing.com/search?q=' + orname + '\' target=_blank>Bing</a></td><td><a href=\'https://yandex.com/search/?text=' + orname + '\' target=_blank>Yandex</a></td><td><a href=\'https://yandex.com/images/search?text=' + orname + '&type=face\' target=_blank>Y <i class="bi bi-person-square"></i></a></td><td><a href=# onclick="';
-    p.forEach(openallfb);    
+    const o = p.concat(q).map(a => a.replace(/'/g, '%27'));    
+    o.forEach(openallfb);
     all += '"><i class="bi-facebook"></i></a></td><td><a href=# onclick="';
-    p.forEach(openalltw);
+    o.forEach(openalltw);
     all += '"><i class="bi-twitter-x"></i></a></td><td><a href=# onclick="';
-    p.forEach(openalltt);
+    o.forEach(openalltt);
     all += '"><i class="bi-tiktok"></i></a></td><td><a href=# onclick="';
-    p.forEach(openallfl);
+    o.forEach(openallfl);
     all += '" alt="Search name on Flickr" title="Search names on Flickr"><i class="bi-camera2"></i></a></td><td><a href=# onclick="';
-    p.forEach(openallvk);
+    o.forEach(openallvk);
     all += '">vk</a></td><td><a href=\'https://www.google.pl/search?q=' + orname + ' site:pastebin.com\' target=_blank alt="Search names on pastebin" title="Search names on pastebin"><i class="bi bi-file-earmark-binary"></i></a></td></tr>';
     all += '</table><a id="login"></div><div style="padding-top: 10px; font-weight:bold;">Possible login patterns and search links: <span style="float:right;"><button id="export-json" class="btn btn-outline-primary btn-sm" onclick="downloadJson(\'logins\')">Export to JSON</button></span></div>';
     all += '<div style="border: 1px solid #ddd;"><table class="table" id="logins-table"><thead><tr style="display:none;"><th>login</th><th>google</th><th>bing</th><th>yandex</th><th>common_emails</th><th>facebook</th><th>x</th><th>instagram</th><th>tiktok</th><th>twitch</th><th>mastodon</th><th>whatsmyname</th></tr></thead>';
+    f = cleanlogin(f);
+    m = cleanlogin(m);
+    l = cleanlogin(l);
     r[1] = f.toLowerCase() + '.' + l.toLowerCase();
     r[2] = l.toLowerCase() + '.' + f.toLowerCase();
     r[3] = f.substr(0,1).toLowerCase() + '.' + l.toLowerCase();
