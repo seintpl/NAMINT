@@ -16,7 +16,16 @@
       a:visited { text-decoration: none; }
       a:hover { text-decoration: none; }
       a:active { text-decoration: none; }
+      #namint_result td a:visited:not([href="#"]) { color: #a855c7; }
+      #namint_result td a.badlogin { opacity: 0.25; }
+      .section { scroll-margin-top: 60px; }
     </style>
+    <script>
+      // saved light / dark mode, or the system one
+      let theme = null;
+      try {theme = localStorage.getItem('namint-theme');} catch (e) {}
+      document.documentElement.setAttribute('data-bs-theme', theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    </script>
   </head>
   <body class="d-flex flex-column h-100 text-center">
      
@@ -24,6 +33,7 @@
     <nav class="navbar navbar-dark fixed-top bg-dark">
       <div class="container-fluid">
         <a class="navbar-brand" href="https://seintpl.github.io">seintpl.github.io</a>
+        <button class="btn btn-outline-light btn-sm" onclick="switchtheme()" title="Light / dark mode" aria-label="Light / dark mode"><i class="bi bi-circle-half"></i></button>
       </div>
     </nav>
   </header>
@@ -33,7 +43,7 @@
       <div class="row justify-content-md-center" style="padding-top: 20px;">
       <h1 class="mt-5"><img src="favicon.png" alt="NAMINT icon" style="padding-right:20px;" />NAMINT</h1>
          <div class="row justify-content-md-center">
-           <label class="form-label">Enter first, middle (or nickname), last name, and year, and press Go! to see possible search patterns and links.</label>
+           <label class="form-label">Enter first, middle (or nickname), last name, and year, and press Go! (or Enter key) to see possible search patterns and links.</label>
            <div class="col-auto">
               <input type="text" class="form-control" id="first" name="first" aria-describedby="first" placeholder="first" required>
            </div>
@@ -79,15 +89,15 @@
     </div>
   </main>
   
-  <footer class="footer mt-auto py-3 bg-light">
+  <footer class="footer mt-auto py-3 bg-body-tertiary">
     <div class="container">
       <div>The above tool is for educational purposes only. The author does not promote or encourage any illegal activities.<br>Using this tool for illegal activities is strictly prohibited. You are the one responsible for your actions.</div>
-      <span class="text-muted">&copy SEINT 2022-2026</span>
+      <span class="text-muted">&copy SEINT 2022-2027</span>
     </div>
   </footer>
   <script src="md5.min.js"></script>
   <script src="script.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="lib/bootstrap.bundle.min.js"></script>
       
   </body>
 </html>
